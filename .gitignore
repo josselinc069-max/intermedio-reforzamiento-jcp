@@ -1,0 +1,5 @@
+venv_josselin_carita/
+__pycache__/
+*.pyc
+.vscode/
+db.sqlite3
