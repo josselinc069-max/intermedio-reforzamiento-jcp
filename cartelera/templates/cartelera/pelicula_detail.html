@@ -1,0 +1,37 @@
+{% extends 'cartelera/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="fw-bold mb-4">Detalle de película</h3>
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th class="w-25 bg-light">Nombre:</th>
+                            <td>{{ pelicula.titulo }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Duración:</th>
+                            <td>{{ pelicula.duracion }} min</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Género:</th>
+                            <td>{{ pelicula.genero }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Clasificación:</th>
+                            <td>{{ pelicula.clasificacion }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-3 d-flex gap-2">
+                    <a href="{% url 'pelicula_update' pelicula.id %}" class="btn btn-warning">Editar</a>
+                    <a href="{% url 'pelicula_list' %}" class="btn btn-secondary">&larr; Volver al listado</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
