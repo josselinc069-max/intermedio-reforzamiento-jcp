@@ -16,9 +16,19 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from cartelera.views import lista_cartelera
+from cartelera.views import lista_cartelera, peliculas_por_duracion, cine_estadisticas
+from programacion.views import funciones_economicas, funciones_premium, funciones_no_disponibles
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('cartelera/', lista_cartelera, name='cartelera'),
+
+    # Reforzamiento 02 - Ejercicios 1 y 2
+    path('peliculas/por-duracion/', peliculas_por_duracion, name='peliculas_por_duracion'),
+    path('cine/estadisticas/', cine_estadisticas, name='cine_estadisticas'),
+
+    # Reforzamiento 02 - Ejercicio 3
+    path('funciones/economicas/', funciones_economicas, name='funciones_economicas'),
+    path('funciones/premium/', funciones_premium, name='funciones_premium'),
+    path('funciones/no-disponibles/', funciones_no_disponibles, name='funciones_no_disponibles'),
 ]
