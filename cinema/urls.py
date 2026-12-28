@@ -1,5 +1,7 @@
 from django.contrib import admin
 from django.urls import path
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+
 from cartelera.views import (
     lista_cartelera,
     peliculas_por_duracion,
@@ -14,6 +16,15 @@ from programacion.views import (
     FuncionesEconomicasView,
     FuncionesPremiumView,
     FuncionesNoDisponiblesView,
+)
+from cartelera.api_views import (
+    PeliculaListCreateAPIView,
+    PeliculaRetrieveUpdateDestroyAPIView,
+    PeliculasTopVendidasAPIView,
+)
+from ventas.api_views import (
+    EntradaListCreateAPIView,
+    SnackCompraListAPIView,
 )
 
 urlpatterns = [
@@ -35,4 +46,15 @@ urlpatterns = [
     path('funciones/economicas/', FuncionesEconomicasView.as_view(), name='funciones_economicas'),
     path('funciones/premium/', FuncionesPremiumView.as_view(), name='funciones_premium'),
     path('funciones/no-disponibles/', FuncionesNoDisponiblesView.as_view(), name='funciones_no_disponibles'),
+
+    # Reforzamiento 04 - Ejercicio 5: Autenticación JWT
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+
+    # Reforzamiento 04 - Ejercicios 2, 3 y 4: APIs REST con DRF
+    path('api/peliculas/', PeliculaListCreateAPIView.as_view(), name='api_peliculas'),
+    path('api/peliculas/<int:pk>/', PeliculaRetrieveUpdateDestroyAPIView.as_view(), name='api_pelicula_detail'),
+    path('api/peliculas/top-vendidas/', PeliculasTopVendidasAPIView.as_view(), name='api_peliculas_top'),
+    path('api/entradas/', EntradaListCreateAPIView.as_view(), name='api_entradas'),
+    path('api/snacks/', SnackCompraListAPIView.as_view(), name='api_snacks'),
 ]
